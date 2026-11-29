@@ -43,7 +43,7 @@ D3. Before drupatch runs, the bumper runs `composer install --no-plugins --no-sc
 
 D4. A re-roll that merges cleanly replaces the patch file, and the candidate commits it. drupatch reports each file that it wrote, with its path and status (`src/Render/Report.php:603`).
 
-D5. A patch can come back with open regions, broken syntax, `refused by 2.x` or `unknown`. The bumper then restores the patch file and deletes any `.conflict.patch` beside it. It puts the package back on its previous pin. It does the same for every package that the run bumped and that requires it, or that its old release requires. Then it runs `composer update` again. The summary gets a `PATCH` note with the package, the release that drupatch refused and the reason.
+D5. A patch can come back with open regions, broken syntax, `refused by 2.x` or `unknown`. The bumper then restores the patch file and deletes any `.conflict.patch` beside it. It puts the package back on its previous pin. It does the same for every package that the run bumped and that requires it, or that its old release requires. Then it runs `composer update` again. The summary gets a `PATCH` note with the package, the refused release and the reason.
 - Invariant: every patched package is an exact pin in `require`: canvas `1.13.0`, display_builder `1.0.0-beta10`, ui_patterns `2.0.23`.
 - A patched package without an exact pin stops the run with an error, before the first update.
 - A coupled package with a patch that drupatch dropped stops the run before any write.
@@ -68,10 +68,10 @@ D12. The README changes as follows:
 
 ### Considered options
 
-- Check, then hold: run `drupatch:check` and hold every package with a conflicting patch. Lost because every broken patch would wait for a hand rebuild. This change removes that delay.
+- Check, then hold: run `drupatch:check` and hold every package with a conflicting patch. Lost because every broken patch would wait for a hand rebuild, which is the delay that this change removes.
 - Check and fail fast: stop the bumper on a conflict. Lost because no release ships until a person acts.
 - Dev tool only: drupatch in `require-dev`, run by hand. Lost because CI stays blind to broken patches.
-- Install drupatch at bump time as a global plugin in a throwaway `COMPOSER_HOME`. This skips the install of D3. The bumper would then pin the version of drupatch itself, and a hand run would need a global install. The owner chose `require-dev`.
+- Install drupatch at bump time as a global plugin in a throwaway `COMPOSER_HOME`. This skips the install of D3, but the bumper would pin the version of drupatch itself, and a hand run would need a global install. The owner chose `require-dev`.
 
 ## Testing Decisions
 

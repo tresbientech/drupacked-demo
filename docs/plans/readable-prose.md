@@ -73,3 +73,5 @@ Run the scan on the whole repo after the other phases, then the suite.
 ## False hits
 
 Each line is one parser hit that stays, as `` - `PATH` FAMILY: `FOUND` ``.
+- `docs/plans/drupatch-reroll.md` inanimate-subject: `repository holds`
+- `docs/prd/drupatch-reroll.md` inanimate-subject: `repository holds`

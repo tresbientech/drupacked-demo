@@ -37,7 +37,7 @@ the executable does once it runs.
 When the build uses a Drupack release that has the listener, the executable
 serves the Tome export on the site's port plus one. That is 7226 by default,
 beside Drupal on 7225. `./drupacked-demo export` writes the export. The static
-port serves it and keeps `/search` live, the one `dynamic` path. Until the
+port serves it, and `/search` stays live, the one `dynamic` path. Until the
 Drupack pin in `.github/workflows/build.yml` points to such a release, the
 executable serves Drupal alone.
 
@@ -101,8 +101,8 @@ releases from 1.
 - each patch on a package with a new locked version, with
   `composer drupatch:reroll`
 
-To re-roll patches, the bumper installs the locked tree with plugins off. No
-patch is applied. The bumper then queries drupatch about each patch:
+To re-roll patches, the bumper installs the locked tree with plugins off, so that
+no patch is applied. The bumper then queries drupatch about each patch:
 
 - A patch that still applies stays as it is.
 - A clean re-roll that the service verified replaces the patch file, and
@@ -116,9 +116,8 @@ On any other answer, the package is held:
 - The bumper puts its pin back on the old release.
 - Its patch files stay byte for byte as they were.
 - The lock is updated again.
-- A package that goes back also takes along each package that the run bumped.
-  That covers a package that requires it and a package that its old release
-  requires.
+- Each package that the run bumped goes back with it when it requires the held
+  package, or when its old release requires it.
 
 The summary has a `PATCH` note with the patch and the reason. The bumper checks
 the release again on the next run. To rebuild a held patch by hand, run
