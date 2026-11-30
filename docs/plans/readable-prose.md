@@ -78,3 +78,5 @@ Each line is one parser hit that stays, as `` - `PATH` FAMILY: `FOUND` ``.
 - `docs/plans/readable-prose.md` dropped-that: `so ... publishes`
 - `docs/plans/readable-prose.md` noun-stack: `CODE-CODE FAMILY`
 - `docs/plans/readable-prose.md` noun-stack: `CODE noun-stack`
+- `docs/prd/drupatch-reroll.md` dropped-that: `want ... installed`
+- `docs/prd/drupatch-reroll.md` inanimate-subject: `releases keep`

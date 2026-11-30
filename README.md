@@ -117,10 +117,10 @@ On any other answer, the package is held:
 - Its patch files stay byte for byte as they were.
 - The lock is updated again.
 - Each package that the run bumped goes back with it when it requires the held
-  package, or when its old release requires it.
+  package. It also goes back when the old release of the held package requires it.
 
-The summary has a `PATCH` note with the patch and the reason. The bumper checks
-the release again on the next run. To rebuild a held patch by hand, run
+The summary has a `PATCH` note with the patch and the reason. On its next run, the
+bumper retries the bump to that release. To rebuild a held patch by hand, run
 `composer drupatch:reroll` in a checkout on the new release. Then decide the
 open regions that it leaves.
 

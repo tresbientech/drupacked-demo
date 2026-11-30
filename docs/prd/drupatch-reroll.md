@@ -19,19 +19,19 @@ The bumper runs drupatch (`tresbientech/drupal-patch-check`) after it moves the 
 
 - Copying re-rolled patches back to the `patches/` directory of WordPal. The canvas patch of the demo already differs from the one of WordPal.
 - Running `drupatch:check` in GitHub `build.yml` on branches.
-- The shipped detection of drupatch. The verdict `merged` appears only when the fix is in the release verbatim, so a fix that shipped refactored gets `applies` or `conflicts`.
+- Changes to the shipped detection of drupatch. The verdict `merged` appears only when the fix is in the release verbatim, so a fix that shipped refactored gets `applies` or `conflicts`.
 - A Renovate setup.
 - Changes to drupatch itself.
 
 ## User Stories
 
-1. As the site maintainer, I need a bumper that re-rolls a patch that a new release broke, so that releases ship without a hand rebuild.
-2. As the site maintainer, I need a bumper that leaves a package on its old pin when its patch cannot be re-rolled cleanly, so that the other bumps still ship.
-3. As the site maintainer, I need a bumper that removes a patch that the release already contains, so that the site stops applying it.
-4. As the site maintainer, I need a commit message of the candidate that lists each re-roll, drop and hold, so that I can review what the bumper did to a patch.
-5. As the site maintainer, I need a bumper that stops when drupatch cannot reach its service, so that no candidate ships with patches that nobody checked.
-6. As the site maintainer, I need drupatch among the dev dependencies of the site, so that I can run its check and re-roll by hand in my checkout.
-7. As the site maintainer, I need a bumper that moves the pin of drupatch, so that it stays current like every other pin.
+1. As the site maintainer, I want  a bumper that re-rolls a patch that a new release broke, so that releases keep shipping without a hand rebuild.
+2. As the site maintainer, I want  a bumper that leaves a package on its old pin when its patch cannot be re-rolled cleanly, so that the other bumps still ship.
+3. As the site maintainer, I want  a bumper that removes a patch that the release already contains, so that the site stops having it.
+4. As the site maintainer, I want  a commit message of the candidate that lists each re-roll, drop and hold, so that I can review what the bumper did to a patch.
+5. As the site maintainer, I want  a bumper that stops when drupatch cannot reach its service, so that no candidate ships with patches that nobody checked.
+6. As the site maintainer, I want drupatch installed among the dev dependencies of the site, so that I can run its check and re-roll by hand in my checkout.
+7. As the site maintainer, I want  a bumper that moves the pin of drupatch, so that it stays current like every other pin.
 
 ## Implementation Decisions
 
