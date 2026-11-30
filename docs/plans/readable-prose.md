@@ -59,7 +59,7 @@ Rewrite about 3,300 words of Markdown to the rules of D1, with the same facts.
 
 ### What to build
 
-Run the scan on the whole repo after the other phases, then the suite.
+Run the scan on the whole repo after the other phases. Then run the suite.
 
 ### Acceptance criteria
 
@@ -75,3 +75,6 @@ Run the scan on the whole repo after the other phases, then the suite.
 Each line is one parser hit that stays, as `` - `PATH` FAMILY: `FOUND` ``.
 - `docs/plans/drupatch-reroll.md` inanimate-subject: `repository holds`
 - `docs/prd/drupatch-reroll.md` inanimate-subject: `repository holds`
+- `docs/plans/readable-prose.md` dropped-that: `so ... publishes`
+- `docs/plans/readable-prose.md` noun-stack: `CODE-CODE FAMILY`
+- `docs/plans/readable-prose.md` noun-stack: `CODE noun-stack`
