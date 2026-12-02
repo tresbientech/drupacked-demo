@@ -19,6 +19,8 @@ THEME = "twentytwentyfour"
 CONVERT_SECONDS = 900
 
 STYLESHEET = re.compile(r'<link rel="stylesheet"[^>]*href="([^"]+)"')
+# The conversion exits 0 when some Templates fail, and lists each one under "Left out:".
+LEFT_OUT_TEMPLATE = re.compile(r"^\S+ Template: .*$", re.MULTILINE)
 
 
 class WordPalConversion(harness.ConformanceCase):
@@ -59,7 +61,9 @@ class WordPalConversion(harness.ConformanceCase):
         converted = harness.run([str(harness.BINARY), "drush", "--data-dir", str(self.data),
                                  "wpc", THEME, "--target=canvas"],
                                 cwd=self.case_dir, capture_output=True, text=True, timeout=CONVERT_SECONDS)
-        self.assertEqual(converted.returncode, 0, converted.stdout + converted.stderr)
+        output = converted.stdout + converted.stderr
+        self.assertEqual(converted.returncode, 0, output)
+        self.assertEqual([], LEFT_OUT_TEMPLATE.findall(output))
 
         self.site.start(self.data)
         self.serves_the_theme()
