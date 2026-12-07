@@ -30,7 +30,7 @@
         "drupal/tool_belt": "^1.0@alpha",
         "drupal/ui_patterns": "2.0.23",
         "drupal/ui_skins": "1.3.0",
-        "drupal/wordpal": "1.0.0-alpha21",
+        "drupal/wordpal": "1.0.0-alpha22",
         "drush/drush": "^13.6"
     },
     "require-dev": {
