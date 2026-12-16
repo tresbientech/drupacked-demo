@@ -12,10 +12,9 @@ ADMIN_USER = "windows-paths-admin"
 ADMIN_PASSWORD = "Windows.paths.test.password.2026"
 CREDENTIALS = ("--admin-user", ADMIN_USER, "--admin-password", ADMIN_PASSWORD)
 
-# Mercury's icon component wraps every icon in a div bearing only this class, sized from
-# a fixed enum (16, 20, 24, 32, 48 or 64); a fault leaves it empty, so the
-# wrapper is the signal to search rather than the site's icon count.
-ICON_WRAPPER = re.compile(r'<div class="min-w:\d+">(.*?)</div>', re.DOTALL)
+# Mercury's Phosphor pack renders each icon as an svg with this viewBox; a fault in
+# reading the icon file leaves the svg without its paths.
+ICON_WRAPPER = re.compile(r'<svg[^>]*viewBox="0 0 256 256"[^>]*>(.*?)</svg>', re.DOTALL)
 
 # A component's example image sits under its own components/<name>/assets/
 # directory; the fault under test prefixes this address with the reader's
@@ -40,7 +39,7 @@ class WindowsPathCases(harness.ConformanceCase):
         wrappers = ICON_WRAPPER.findall(page)
         self.assertTrue(wrappers, "expected at least one icon wrapper on /card-components")
         for wrapper in wrappers:
-            self.assertIn("<svg", wrapper, f"an icon wrapper carried no SVG content: {wrapper!r}")
+            self.assertIn("<path", wrapper, f"an icon wrapper carried no SVG content: {wrapper!r}")
 
     def test_addresses_carry_no_drive_letter(self):
         data = self.case_dir / "data"
