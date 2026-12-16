@@ -1,0 +1,42 @@
+name: Runner retry
+
+# GitHub ends a job that found no runner in 15 minutes, with no step run, and
+# macOS arm64 runners run short since November 2026. A tag run of build.yml
+# whose red jobs all found no runner gets its failed jobs rerun here, up to 3
+# times. The forge's upstream job reruns the candidate runs that it waits for.
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+
+jobs:
+  rerun:
+    if: >-
+      github.event.workflow_run.event == 'push'
+      && contains(fromJSON('["failure", "cancelled"]'), github.event.workflow_run.conclusion)
+      && github.event.workflow_run.run_attempt < 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Rerun the jobs that found no runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          found=
+          while read -r conclusion url; do
+            if gh api "$url/annotations" --jq 'any(.[]; .message | contains("was not acquired by Runner"))' | grep -q true; then
+              found=1
+            elif [ "$conclusion" != cancelled ]; then
+              echo "A red job had a runner: no rerun."; exit 0
+            fi
+          done < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?filter=latest&per_page=100" --jq '.jobs[]
+            | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled")
+            | "\(.conclusion) \(.check_run_url)"')
+          [ -n "$found" ] || { echo "No red job found no runner."; exit 0; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/rerun-failed-jobs"

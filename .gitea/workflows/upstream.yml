@@ -41,7 +41,8 @@ env:
 jobs:
   upstream:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The candidate takes about 1h30; a rerun of jobs that found no runner adds more.
+    timeout-minutes: 180
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
@@ -162,9 +163,33 @@ jobs:
           done
           [ -n "$run" ] || { echo "No build.yml run appeared for $SHA."; exit 1; }
           echo "Candidate run: $(api "$GITHUB_API/actions/runs/$run" | jq -r .html_url)"
+          # GitHub ends a job that found no runner in 15 minutes, with no step run, and
+          # macOS arm64 runners run short since November 2026. Exits 0 when every red
+          # job carries that annotation; a job that a cancel stopped carries none.
+          no_runner() {
+            local found="" conclusion url
+            while read -r conclusion url; do
+              if api "$url/annotations" | jq -e 'any(.[]; .message | contains("was not acquired by Runner"))' >/dev/null; then
+                found=1
+              elif [ "$conclusion" != cancelled ]; then
+                return 1
+              fi
+            done < <(api "$GITHUB_API/actions/runs/$run/jobs?filter=latest&per_page=100" | jq -r '.jobs[]
+              | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled")
+              | "\(.conclusion) \(.check_run_url)"')
+            [ -n "$found" ]
+          }
+          reruns=0
           while sleep 120; do
             read -r status conclusion < <(api "$GITHUB_API/actions/runs/$run" | jq -r '"\(.status) \(.conclusion)"')
-            [ "$status" = completed ] && break
+            [ "$status" = completed ] || continue
+            if [ "$conclusion" != success ] && [ "$reruns" -lt 3 ] && no_runner; then
+              reruns=$((reruns + 1))
+              echo "Every red job found no runner: rerun $reruns of 3."
+              api -X POST "$GITHUB_API/actions/runs/$run/rerun-failed-jobs"
+              continue
+            fi
+            break
           done
           echo "Candidate run: $conclusion"
           [ "$conclusion" = success ]
