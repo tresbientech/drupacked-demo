@@ -3454,7 +3454,7 @@
                 }
             ],
             "description": "Display Builder",
-            "homepage": "https://www.drupal.org/project/display_builder",
+            "homepage": "https://classic.drupal.org/project/display_builder",
             "keywords": [
                 "Actively maintained",
                 "Content display"
@@ -4300,7 +4300,7 @@
                 }
             ],
             "description": "Provides the field_group module.",
-            "homepage": "https://www.drupal.org/project/field_group",
+            "homepage": "https://classic.drupal.org/project/field_group",
             "keywords": [
                 "Content editing experience",
                 "Minimally maintained"
@@ -4675,26 +4675,31 @@
         },
         {
             "name": "drupal/linkit",
-            "version": "7.0.19",
+            "version": "7.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/linkit.git",
-                "reference": "7.0.19"
+                "reference": "7.1.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/linkit-7.0.19.zip",
-                "reference": "7.0.19",
-                "shasum": "9fe84b73562a8d25f2a2f70bd75cbf9c848c9e4f"
+                "url": "https://ftp.drupal.org/files/projects/linkit-7.1.0.zip",
+                "reference": "7.1.0",
+                "shasum": "d83c56d11c327378d8eafc784698c864a24ddce9"
             },
             "require": {
-                "drupal/core": "^10.2 || ^11 || ^12"
+                "drupal/core": "^10.2 || ^11 || ^12",
+                "symfony/css-selector": "^6.4 || ^7 || ^8"
+            },
+            "require-dev": {
+                "drupal/pathologic": "^2.0",
+                "drupal/redirect": "^1.10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "7.0.19",
-                    "datestamp": "1795209476",
+                    "version": "7.1.0",
+                    "datestamp": "1797631833",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4739,7 +4744,7 @@
                 "source": "http://cgit.drupalcode.org/linkit",
                 "issues": "http://drupal.org/project/linkit"
             },
-            "published-time": "2026-11-20T21:17:35+00:00"
+            "published-time": "2026-12-18T22:10:11+00:00"
         },
         {
             "name": "drupal/login_emailusername",
@@ -4899,41 +4904,41 @@
         },
         {
             "name": "drupal/mcp_server",
-            "version": "2.0.0-beta8",
+            "version": "2.0.0-beta9",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server.git",
-                "reference": "2.0.0-beta8"
+                "reference": "2.0.0-beta9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server-2.0.0-beta8.zip",
-                "reference": "2.0.0-beta8",
-                "shasum": "82de076e2614424b91273d19bd363b2a271b2a82"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server-2.0.0-beta9.zip",
+                "reference": "2.0.0-beta9",
+                "shasum": "aeeac1cd36288a8739f84f5139d0716ef8ad3dc6"
             },
             "require": {
-                "drupal/core": "^10.1 || ^11 || ^12",
+                "drupal/core": "^11.3 || ^12",
                 "mcp/sdk": "^0.10",
                 "php": "^8.3",
                 "psr/simple-cache": "^3.0"
             },
             "conflict": {
                 "drupal/mcp_server_oauth": "<1.0.0-alpha2",
-                "drupal/mcp_server_tool_bridge": "<1.0.0-beta6"
+                "drupal/mcp_server_tool_bridge": "<1.0.0-beta6",
+                "drush/drush": "<13.7"
             },
             "require-dev": {
                 "drupal/coder": "^8 || ^9",
-                "drupal/tool": "1.0.0-beta2",
-                "mglaman/phpstan-drupal": "^1.2.12 || ^2.0",
+                "mglaman/phpstan-drupal": "^2.0",
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^1.12 || ^2.1",
-                "phpstan/phpstan-deprecation-rules": "^1.2 || ^2.0"
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-deprecation-rules": "^2.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.0-beta8",
-                    "datestamp": "1796834162",
+                    "version": "2.0.0-beta9",
+                    "datestamp": "1797630354",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Beta releases are not covered by Drupal security advisories."
@@ -4988,26 +4993,26 @@
                 "source": "https://drupal.org/project/mcp_server",
                 "issues": "https://drupal.org/project/issues/mcp_server"
             },
-            "published-time": "2026-12-09T16:35:41+00:00"
+            "published-time": "2026-12-18T21:41:07+00:00"
         },
         {
             "name": "drupal/mcp_server_oauth",
-            "version": "1.0.0-alpha3",
+            "version": "1.0.0-alpha4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server_oauth.git",
-                "reference": "1.0.0-alpha3"
+                "reference": "1.0.0-alpha4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server_oauth-1.0.0-alpha3.zip",
-                "reference": "1.0.0-alpha3",
-                "shasum": "aa507bd567045e4f8029f9d490c75fa3700b15d5"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server_oauth-1.0.0-alpha4.zip",
+                "reference": "1.0.0-alpha4",
+                "shasum": "78cc4ccabe6c8623fb969035a570ff42c0d4dcc1"
             },
             "require": {
-                "drupal/core": "^11",
-                "drupal/mcp_server": "^2",
-                "drupal/simple_oauth": "^6",
+                "drupal/core": "^11.1 || ^12",
+                "drupal/mcp_server": "^2.0.0-beta9",
+                "drupal/simple_oauth": "^6.1.5",
                 "drupal/simple_oauth_client_registration": "*",
                 "drupal/simple_oauth_server_metadata": "*",
                 "e0ipso/simple_oauth_21": "^1",
@@ -5016,8 +5021,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-alpha3",
-                    "datestamp": "1795629414",
+                    "version": "1.0.0-alpha4",
+                    "datestamp": "1797630334",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Alpha releases are not covered by Drupal security advisories."
@@ -5039,7 +5044,7 @@
                 }
             ],
             "description": "OAuth2 scope-based authorization for MCP Server tools.",
-            "homepage": "https://www.drupal.org/project/mcp_server_oauth",
+            "homepage": "https://classic.drupal.org/project/mcp_server_oauth",
             "keywords": [
                 "Actively maintained",
                 "Artificial Intelligence (AI)"
@@ -5047,34 +5052,34 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mcp_server_oauth"
             },
-            "published-time": "2026-11-25T17:56:32+00:00"
+            "published-time": "2026-12-18T21:45:14+00:00"
         },
         {
             "name": "drupal/mcp_server_tool_bridge",
-            "version": "1.0.0-beta6",
+            "version": "1.0.0-beta7",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server_tool_bridge.git",
-                "reference": "1.0.0-beta6"
+                "reference": "1.0.0-beta7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server_tool_bridge-1.0.0-beta6.zip",
-                "reference": "1.0.0-beta6",
-                "shasum": "afcdf56f5388eb9a42930c20dc8deae2a8de98fd"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server_tool_bridge-1.0.0-beta7.zip",
+                "reference": "1.0.0-beta7",
+                "shasum": "b76991ae612454ae33320c4e46869b498af6a8d0"
             },
             "require": {
-                "drupal/core": "^10 || ^11",
+                "drupal/core": "^11.1 || ^12",
                 "drupal/mcp_server": "^2.0.0-beta5",
-                "drupal/tool": "^1.0.0-beta12",
+                "drupal/tool": "^1.0.0-rc1",
                 "mcp/sdk": "^0.10",
                 "php": "^8.3"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-beta6",
-                    "datestamp": "1796834007",
+                    "version": "1.0.0-beta7",
+                    "datestamp": "1797632373",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Beta releases are not covered by Drupal security advisories."
@@ -5109,7 +5114,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mcp_server_tool_bridge"
             },
-            "published-time": "2026-12-09T16:33:06+00:00"
+            "published-time": "2026-12-18T22:19:12+00:00"
         },
         {
             "name": "drupal/media_file_delete",
@@ -6422,7 +6427,7 @@
                 }
             ],
             "description": "The Simple OAuth module for Drupal",
-            "homepage": "https://www.drupal.org/project/simple_oauth",
+            "homepage": "https://classic.drupal.org/project/simple_oauth",
             "keywords": [
                 "Access control",
                 "Actively maintained"
@@ -7055,7 +7060,7 @@
                 }
             ],
             "description": "Provides a tool plugin for creating well defined actions.",
-            "homepage": "https://www.drupal.org/project/tool",
+            "homepage": "https://classic.drupal.org/project/tool",
             "keywords": [
                 "Actively maintained",
                 "Administration tools"
