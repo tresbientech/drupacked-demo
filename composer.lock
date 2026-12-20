@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2f0b0571c222dbc904234cc7fbbc2a1e",
+    "content-hash": "9398f9d15a384920e022a9b9b844a373",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7554,20 +7554,20 @@
         },
         {
             "name": "drupal/wordpal",
-            "version": "1.0.0-alpha22",
+            "version": "1.0.0-alpha23",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/wordpal.git",
-                "reference": "1.0.0-alpha22"
+                "reference": "1.0.0-alpha23"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/wordpal-1.0.0-alpha22.zip",
-                "reference": "1.0.0-alpha22",
-                "shasum": "a3e06019c97c23a2f8c668a9625757dd77b3c0f1"
+                "url": "https://ftp.drupal.org/files/projects/wordpal-1.0.0-alpha23.zip",
+                "reference": "1.0.0-alpha23",
+                "shasum": "8339a425e1a53049662b604cac5944dafc4bdcc7"
             },
             "require": {
-                "drupal/core": "^11.4",
+                "drupal/core": "^11.4 || ^12",
                 "ext-zip": "*",
                 "php": ">=8.4",
                 "wikimedia/css-sanitizer": "~6.2.1"
@@ -7596,7 +7596,7 @@
                 "drupal/wordpal_display_builder_runtime": "*",
                 "drupal/wordpal_evaluate": "*",
                 "drupal/wordpal_update": "*",
-                "drush/drush": "^13"
+                "drush/drush": "^13 || ^15"
             },
             "suggest": {
                 "drupal/canvas": "Required by wordpal_canvas and wordpal_canvas_runtime, the Canvas target.",
@@ -7610,8 +7610,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-alpha22",
-                    "datestamp": "1796590544",
+                    "version": "1.0.0-alpha23",
+                    "datestamp": "1797718687",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Alpha releases are not covered by Drupal security advisories."
@@ -7642,7 +7642,7 @@
                 "source": "https://git.drupalcode.org/project/wordpal",
                 "issues": "https://git.drupalcode.org/project/wordpal/-/work_items"
             },
-            "published-time": "2026-12-06T20:55:22+00:00"
+            "published-time": "2026-12-19T22:15:35+00:00"
         },
         {
             "name": "drupal/yoast_seo",
@@ -15814,16 +15814,16 @@
         },
         {
             "name": "twig/html-extra",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/html-extra.git",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900"
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/e25770102c1447ba769fedb76552864a7c82d900",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900",
+                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/1831727b582e0e12f4bf57dd81a80735c8d887df",
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df",
                 "shasum": ""
             },
             "require": {
@@ -15866,7 +15866,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/html-extra/tree/v3.31.1"
+                "source": "https://github.com/twigphp/html-extra/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -15878,21 +15878,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T11:48:58+00:00",
-            "published-time": "2026-11-24T12:48:56+00:00"
+            "time": "2026-12-06T22:05:29+00:00",
+            "published-time": "2026-12-19T18:44:05+00:00"
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
                 "shasum": ""
             },
             "require": {
@@ -15947,7 +15947,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -15959,8 +15959,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-19T18:43:43+00:00",
+            "published-time": "2026-12-19T18:43:57+00:00"
         },
         {
             "name": "webmozart/assert",
